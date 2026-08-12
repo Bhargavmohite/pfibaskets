@@ -9,11 +9,15 @@ class forgot_password extends StatefulWidget {
 }
 
 class _forgot_passwordState extends State<forgot_password> {
+  final TextEditingController email = TextEditingController();
+  final TextEditingController newpass = TextEditingController();
+  final TextEditingController confirmPass = TextEditingController();
+  bool _password = true;
   @override
   Widget build(BuildContext context) {
     return Scaffold(
       body: Container(
-        color: const Color.fromARGB(179, 223, 221, 221),
+        color: const Color(0xFFF4F7FB),
         child: Center(
           child: Container(
             child: SingleChildScrollView(
@@ -23,15 +27,24 @@ class _forgot_passwordState extends State<forgot_password> {
                   Padding(
                     padding: const EdgeInsets.all(20),
                     child: Card(
+                      color: Colors.white,
                       child: Padding(
                         padding: const EdgeInsets.all(20),
                         child: Column(
                           spacing: 10,
                           children: [
+                            //logo Image
                             Row(
                               mainAxisAlignment: MainAxisAlignment.center,
-                              children: [Text("Logo")],
+                              children: [
+                                Container(
+                                  width: 100,
+                                  height: 100,
+                                  child: Image.asset("assets/images/logo.png"),
+                                ),
+                              ],
                             ),
+                            //Forgot Message
                             Row(
                               mainAxisAlignment: MainAxisAlignment.center,
                               children: [
@@ -40,12 +53,18 @@ class _forgot_passwordState extends State<forgot_password> {
                                   style: TextStyle(
                                     fontSize: 30,
                                     fontWeight: FontWeight(700),
-                                    color: Colors.grey,
+                                    color: const Color.fromARGB(
+                                      255,
+                                      21,
+                                      46,
+                                      80,
+                                    ),
                                   ),
                                 ),
                               ],
                             ),
                             SizedBox(height: 12),
+                            //subtitle 1
                             Row(
                               mainAxisAlignment: MainAxisAlignment.center,
                               children: [
@@ -59,6 +78,7 @@ class _forgot_passwordState extends State<forgot_password> {
                               ],
                             ),
                             SizedBox(height: 12),
+                            //email
                             TextField(
                               decoration: InputDecoration(
                                 hint: Text(
@@ -84,11 +104,14 @@ class _forgot_passwordState extends State<forgot_password> {
                                 prefixIcon: Icon(Icons.mail),
                               ),
                             ),
-                            //email
+                            //New password
                             TextField(
+                              controller: newpass,
+                              obscureText: _password,
                               decoration: InputDecoration(
+                                prefixIcon: Icon(Icons.key),
                                 hint: Text(
-                                  "Enter Your Old pass...",
+                                  "Enter New Password...",
                                   style: TextStyle(color: Colors.blueGrey),
                                 ),
 
@@ -106,16 +129,28 @@ class _forgot_passwordState extends State<forgot_password> {
                                     width: 1,
                                   ),
                                 ),
-
-                                prefixIcon: Icon(Icons.mail),
+                                suffixIcon: IconButton(
+                                  onPressed: () {
+                                    setState(() {
+                                      _password = !_password;
+                                    });
+                                  },
+                                  icon: Icon(
+                                    _password
+                                        ? Icons.visibility
+                                        : Icons.visibility_off,
+                                  ),
+                                ),
                               ),
                             ),
-                            //password
+                            //confirm password
                             TextField(
+                              controller: newpass,
+                              obscureText: _password,
                               decoration: InputDecoration(
-                                prefixIcon: Icon(Icons.password_rounded),
+                                prefixIcon: Icon(Icons.key),
                                 hint: Text(
-                                  "Enter Your New Pass...",
+                                  "Confirm Your pass...",
                                   style: TextStyle(color: Colors.blueGrey),
                                 ),
 
@@ -133,10 +168,22 @@ class _forgot_passwordState extends State<forgot_password> {
                                     width: 1,
                                   ),
                                 ),
-                                suffixIcon: Icon(Icons.remove_red_eye),
+                                suffixIcon: IconButton(
+                                  onPressed: () {
+                                    setState(() {
+                                      _password = !_password;
+                                    });
+                                  },
+                                  icon: Icon(
+                                    _password
+                                        ? Icons.visibility
+                                        : Icons.visibility_off,
+                                  ),
+                                ),
                               ),
                             ),
                             SizedBox(height: 12),
+                            //forgot button
                             Row(
                               mainAxisAlignment: MainAxisAlignment.center,
                               children: [
@@ -144,14 +191,22 @@ class _forgot_passwordState extends State<forgot_password> {
                                   width: 260,
                                   child: ElevatedButton(
                                     onPressed: () {
-                                      setState(() {
-                                        Navigator.pop(context);
-                                      });
+                                      setState(() {});
                                     },
+                                    style: ElevatedButton.styleFrom(
+                                      backgroundColor: const Color.fromARGB(
+                                        255,
+                                        50,
+                                        129,
+                                        233,
+                                      ),
+                                      foregroundColor: Colors.blue,
+                                    ),
                                     child: Text(
-                                      "Forgot Password",
+                                      "Forgot",
                                       style: TextStyle(
                                         fontSize: 18,
+                                        color: Colors.white,
                                         fontWeight: FontWeight(600),
                                       ),
                                     ),
@@ -160,6 +215,7 @@ class _forgot_passwordState extends State<forgot_password> {
                               ],
                             ),
                             SizedBox(height: 12),
+                            //subtitle 2
                             Row(
                               mainAxisAlignment: MainAxisAlignment.center,
                               children: [

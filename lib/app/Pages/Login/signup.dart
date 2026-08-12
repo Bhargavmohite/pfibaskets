@@ -8,14 +8,18 @@ class signup extends StatefulWidget {
 }
 
 class _signupState extends State<signup> {
+  bool _obscurePassword = true;
+
   final TextEditingController name = TextEditingController();
   final TextEditingController email = TextEditingController();
   final TextEditingController password = TextEditingController();
+  final TextEditingController mobilenumber = TextEditingController();
 
-  handlesubmit(namess, emailss, passwordss) {
+  handlesubmit(namess, emailss, passwordss, mobilenumbers) {
     print("Your Name : ${namess}");
     print("Your Email : ${emailss}");
     print("Your Password : ${passwordss}");
+    print("Your Mobile Number : ${mobilenumbers}");
 
     Navigator.pop(context);
 
@@ -28,7 +32,7 @@ class _signupState extends State<signup> {
   Widget build(BuildContext context) {
     return Scaffold(
       body: Container(
-        color: const Color.fromARGB(179, 223, 221, 221),
+        color: const Color(0xFFF4F7FB),
         child: Center(
           child: Container(
             child: SingleChildScrollView(
@@ -38,15 +42,24 @@ class _signupState extends State<signup> {
                   Padding(
                     padding: const EdgeInsets.all(20),
                     child: Card(
+                      color: Colors.white,
                       child: Padding(
                         padding: const EdgeInsets.all(20),
                         child: Column(
                           spacing: 10,
                           children: [
+                            //logo image
                             Row(
                               mainAxisAlignment: MainAxisAlignment.center,
-                              children: [Text("Logo")],
+                              children: [
+                                Container(
+                                  width: 100,
+                                  height: 100,
+                                  child: Image.asset("assets/images/logo.png"),
+                                ),
+                              ],
                             ),
+                            //Register msg
                             Row(
                               mainAxisAlignment: MainAxisAlignment.center,
                               children: [
@@ -55,19 +68,24 @@ class _signupState extends State<signup> {
                                   style: TextStyle(
                                     fontSize: 30,
                                     fontWeight: FontWeight(700),
-                                    color: Colors.grey,
+                                    color: const Color.fromARGB(
+                                      255,
+                                      21,
+                                      46,
+                                      80,
+                                    ),
                                   ),
                                 ),
                               ],
                             ),
-                            SizedBox(height: 12),
+                            SizedBox(height: 3),
+                            //subtitle 1
                             Row(
                               mainAxisAlignment: MainAxisAlignment.center,
                               children: [
                                 Text("Enter Your Credentails to sigin "),
                               ],
                             ),
-
                             //Goggle And Apple
                             Row(
                               mainAxisAlignment: MainAxisAlignment.center,
@@ -77,11 +95,63 @@ class _signupState extends State<signup> {
                                   children: [
                                     ElevatedButton(
                                       onPressed: () {},
-                                      child: Text("Goggle"),
+                                      style: ElevatedButton.styleFrom(
+                                        backgroundColor: const Color.fromARGB(
+                                          255,
+                                          255,
+                                          255,
+                                          255,
+                                        ),
+                                        foregroundColor: const Color.fromARGB(
+                                          255,
+                                          0,
+                                          0,
+                                          0,
+                                        ),
+                                      ),
+                                      child: Row(
+                                        children: [
+                                          Container(
+                                            width: 30,
+                                            height: 30,
+                                            child: Image.asset(
+                                              "assets/images/goggle.jpg",
+                                            ),
+                                          ),
+                                          Text(" Goggle"),
+                                        ],
+                                      ),
                                     ),
                                     ElevatedButton(
                                       onPressed: () {},
-                                      child: Text("Apple"),
+                                      style: ElevatedButton.styleFrom(
+                                        backgroundColor: const Color.fromARGB(
+                                          255,
+                                          255,
+                                          255,
+                                          255,
+                                        ),
+                                        foregroundColor: const Color.fromARGB(
+                                          255,
+                                          0,
+                                          0,
+                                          0,
+                                        ),
+                                      ),
+                                      child: Row(
+                                        mainAxisAlignment:
+                                            MainAxisAlignment.center,
+                                        children: [
+                                          Container(
+                                            width: 20,
+                                            height: 20,
+                                            child: Image.asset(
+                                              "assets/images/apple.jpg",
+                                            ),
+                                          ),
+                                          Text(" Apple"),
+                                        ],
+                                      ),
                                     ),
                                   ],
                                 ),
@@ -101,6 +171,7 @@ class _signupState extends State<signup> {
                               ],
                             ),
                             SizedBox(height: 12),
+                            //Name
                             TextField(
                               controller: name,
                               decoration: InputDecoration(
@@ -124,7 +195,7 @@ class _signupState extends State<signup> {
                                   ),
                                 ),
 
-                                prefixIcon: Icon(Icons.mail),
+                                prefixIcon: Icon(Icons.person),
                               ),
                             ),
                             //email
@@ -157,9 +228,9 @@ class _signupState extends State<signup> {
                             //password
                             TextField(
                               controller: password,
-                              obscureText: true,
+                              obscureText: _obscurePassword,
                               decoration: InputDecoration(
-                                prefixIcon: Icon(Icons.password_rounded),
+                                prefixIcon: Icon(Icons.key),
                                 hint: Text(
                                   "Enter Your Password...",
                                   style: TextStyle(color: Colors.blueGrey),
@@ -179,10 +250,50 @@ class _signupState extends State<signup> {
                                     width: 1,
                                   ),
                                 ),
-                                suffixIcon: Icon(Icons.remove_red_eye_outlined),
+                                suffixIcon: IconButton(
+                                  onPressed: () {
+                                    setState(() {
+                                      _obscurePassword = !_obscurePassword;
+                                    });
+                                  },
+                                  icon: Icon(
+                                    _obscurePassword
+                                        ? Icons.visibility
+                                        : Icons.visibility_off,
+                                  ),
+                                ),
+                              ),
+                            ),
+                            //Mobile no.
+                            TextField(
+                              controller: mobilenumber,
+                              obscureText: true,
+                              keyboardType: TextInputType.numberWithOptions(),
+                              decoration: InputDecoration(
+                                prefixIcon: Icon(Icons.phone),
+                                hint: Text(
+                                  "Enter Your Mobile No.",
+                                  style: TextStyle(color: Colors.blueGrey),
+                                ),
+
+                                border: OutlineInputBorder(
+                                  borderRadius: BorderRadius.all(
+                                    Radius.circular(11),
+                                  ),
+                                ),
+                                focusedBorder: OutlineInputBorder(
+                                  borderRadius: BorderRadius.all(
+                                    Radius.circular(11),
+                                  ),
+                                  borderSide: BorderSide(
+                                    color: Colors.green,
+                                    width: 1,
+                                  ),
+                                ),
                               ),
                             ),
                             SizedBox(height: 12),
+                            //signup
                             Row(
                               mainAxisAlignment: MainAxisAlignment.center,
                               children: [
@@ -194,7 +305,13 @@ class _signupState extends State<signup> {
                                         final names = name.text;
                                         final emails = email.text;
                                         final passwords = password.text;
-                                        handlesubmit(names, emails, passwords);
+                                        final mobilenumbers = mobilenumber.text;
+                                        handlesubmit(
+                                          names,
+                                          emails,
+                                          passwords,
+                                          mobilenumbers,
+                                        );
                                       });
                                     },
                                     style: ElevatedButton.styleFrom(
