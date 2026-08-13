@@ -1,5 +1,8 @@
 import 'package:flutter/material.dart';
+import 'package:pfi_baskets/app/Pages/Login/login.dart';
 import 'package:pfi_baskets/app/Pages/Login/signup.dart';
+import 'package:pfi_baskets/app/config/common.dart';
+import 'package:pfi_baskets/app/database/database_helper.dart';
 
 class forgot_password extends StatefulWidget {
   const forgot_password({super.key});
@@ -13,6 +16,36 @@ class _forgot_passwordState extends State<forgot_password> {
   final TextEditingController newpass = TextEditingController();
   final TextEditingController confirmPass = TextEditingController();
   bool _password = true;
+  Future<void> handleforgot(String emails, String newpassword) async {
+    try {
+      print("Email entered: $emails");
+      print("New password: $newpassword");
+
+      final db = await DatabaseHelper.instance.database;
+
+      final result = await db.update(
+        'users',
+        {'password': newpassword},
+        where: 'email = ?',
+        whereArgs: [emails],
+      );
+      print("Rows updated: $result");
+      if (result > 0) {
+        handlealert(context, "Forgot Password", "Your Password is Updated");
+        handleClear([email, newpass]);
+        Navigator.push(
+          context,
+          MaterialPageRoute(builder: (context) => login()),
+        );
+      } else {
+        handlealert(context, "Forgot Password", "Your Password is not Updated");
+        handleClear([email, newpass]);
+      }
+    } catch (e) {
+      handlealert(context, "Alert", "Error While Updating the Data : ${e}");
+    }
+  }
+
   @override
   Widget build(BuildContext context) {
     return Scaffold(
@@ -191,7 +224,10 @@ class _forgot_passwordState extends State<forgot_password> {
                                   width: 260,
                                   child: ElevatedButton(
                                     onPressed: () {
-                                      setState(() {});
+                                      handleforgot(
+                                        email.text.trim(),
+                                        newpass.text,
+                                      );
                                     },
                                     style: ElevatedButton.styleFrom(
                                       backgroundColor: const Color.fromARGB(

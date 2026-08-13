@@ -1,4 +1,5 @@
 import 'package:flutter/material.dart';
+import 'package:pfi_baskets/app/database/database_helper.dart';
 
 class signup extends StatefulWidget {
   const signup({super.key});
@@ -15,17 +16,31 @@ class _signupState extends State<signup> {
   final TextEditingController password = TextEditingController();
   final TextEditingController mobilenumber = TextEditingController();
 
-  handlesubmit(namess, emailss, passwordss, mobilenumbers) {
-    print("Your Name : ${namess}");
-    print("Your Email : ${emailss}");
-    print("Your Password : ${passwordss}");
-    print("Your Mobile Number : ${mobilenumbers}");
-
-    Navigator.pop(context);
-
+  handleclear() {
     name.clear();
     email.clear();
     password.clear();
+    mobilenumber.clear();
+  }
+
+  Future<void> handlesubmit(names, emails, passwords, mobilenumbers) async {
+    try {
+      final db = await DatabaseHelper.instance.database;
+      await db.insert('users', {
+        'name': names,
+        'email': emails,
+        'password': passwords,
+        'mobile_number': mobilenumbers,
+      });
+
+      print("Database Has been Inserted Successfully");
+      
+      Navigator.pop(context);
+
+      await handleclear();
+    } catch (e) {
+      print("Error is created while Insert in data : ${e.toString()}");
+    }
   }
 
   @override

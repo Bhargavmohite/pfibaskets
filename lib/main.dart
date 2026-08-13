@@ -1,21 +1,34 @@
 import 'package:flutter/material.dart';
+import 'package:pfi_baskets/app/Pages/Innerpages/home.dart';
 import 'package:pfi_baskets/app/Pages/Login/login.dart';
+import 'package:pfi_baskets/app/database/database_helper.dart';
+import 'package:shared_preferences/shared_preferences.dart';
 
-void main() {
-  runApp(const MyApp());
+void main() async {
+  WidgetsFlutterBinding.ensureInitialized();
+
+  final prefs = await SharedPreferences.getInstance();
+
+  final bool isLogin = prefs.getBool('isLoggedIn') ?? false;
+
+  final db = await DatabaseHelper.instance.database;
+
+  print('Database created: ${db.path}');
+  print('Login Status: $isLogin');
+
+  runApp(MyApp(isLogin: isLogin));
 }
 
 class MyApp extends StatelessWidget {
-  const MyApp({super.key});
+  final bool isLogin;
 
-  // This widget is the root of your application.
+  const MyApp({super.key, required this.isLogin});
+
   @override
   Widget build(BuildContext context) {
     return MaterialApp(
-      title: 'PFI Baskets',
-      theme: ThemeData(),
       debugShowCheckedModeBanner: false,
-      home: login(),
+      home: isLogin ? home() : login(),
     );
   }
 }

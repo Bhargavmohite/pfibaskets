@@ -2,6 +2,10 @@ import 'package:flutter/material.dart';
 import 'package:pfi_baskets/app/Pages/Innerpages/home.dart';
 import 'package:pfi_baskets/app/Pages/Login/forgot_password.dart';
 import 'package:pfi_baskets/app/Pages/Login/signup.dart';
+import 'package:pfi_baskets/app/config/common.dart';
+import 'package:pfi_baskets/app/database/database_helper.dart';
+import 'package:shared_preferences/shared_preferences.dart';
+import 'package:sqflite/sqlite_api.dart';
 
 class login extends StatefulWidget {
   const login({super.key});
@@ -16,22 +20,36 @@ class _loginState extends State<login> {
   final TextEditingController email = TextEditingController();
   final TextEditingController password = TextEditingController();
 
-  handlesubmit(emails, passwords) {
-    Navigator.push(context, MaterialPageRoute(builder: (context) => home()));
+  Future<void> handlesubmit(emails, passwords) async {
+    try {
+      final db = await DatabaseHelper.instance.database;
 
-    print("Your email is : ${emails} and password is : ${passwords}");
+      final user = await db.query(
+        'users',
+        where: 'email = ? AND password = ?',
+        whereArgs: [emails, passwords],
+      );
 
-    email.clear();
-    password.clear();
-  }
+      if (user.isNotEmpty) {
+        final prefs = await SharedPreferences.getInstance();
+        await prefs.setBool('isLoggedIn', true);
+        await prefs.setInt('userId', user.first['id'] as int);
 
-  handleunderbuild() {
-    AlertDialog(
-      actions: [
-        Text("data"),
-        ElevatedButton(onPressed: () {}, child: Text("ok")),
-      ],
-    );
+        Navigator.push(
+          context,
+          MaterialPageRoute(builder: (context) => home()),
+        );
+        
+        handlealert(context, "Login Success", "Login has Done Successfully");
+
+        handleClear([email, password]);
+      } else {
+        handlealert(context, "Login Failed", "Invalid email and Password");
+        handleClear([email, password]);
+      }
+    } catch (e) {
+      print("Error While fetching the Data :${e.toString()}");
+    }
   }
 
   @override
@@ -104,7 +122,9 @@ class _loginState extends State<login> {
                                   spacing: 10,
                                   children: [
                                     ElevatedButton(
-                                      onPressed: () {},
+                                      onPressed: () {
+                                        handleUnderBuild(context);
+                                      },
                                       style: ElevatedButton.styleFrom(
                                         backgroundColor: const Color.fromARGB(
                                           255,
@@ -133,7 +153,9 @@ class _loginState extends State<login> {
                                       ),
                                     ),
                                     ElevatedButton(
-                                      onPressed: () {},
+                                      onPressed: () {
+                                        handleUnderBuild(context);
+                                      },
                                       style: ElevatedButton.styleFrom(
                                         backgroundColor: const Color.fromARGB(
                                           255,
@@ -168,7 +190,7 @@ class _loginState extends State<login> {
                               ],
                             ),
                             SizedBox(height: 12),
-                           //subtitle 1
+                            //subtitle 1
                             Row(
                               mainAxisAlignment: MainAxisAlignment.center,
                               children: [
@@ -210,9 +232,7 @@ class _loginState extends State<login> {
                                     width: 1,
                                   ),
                                 ),
-
                               ),
-
                             ),
                             //password
                             TextField(
@@ -287,7 +307,7 @@ class _loginState extends State<login> {
                               ],
                             ),
                             SizedBox(height: 12),
-                           //signin button
+                            //signin button
                             Row(
                               mainAxisAlignment: MainAxisAlignment.center,
                               children: [
