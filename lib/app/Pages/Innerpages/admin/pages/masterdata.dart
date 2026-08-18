@@ -14,12 +14,14 @@ class masterdata extends StatefulWidget {
 }
 
 class _masterdataState extends State<masterdata> {
-  final List<Widget> _pages = [
-    advisor_types(),
-    baskets_types(),
-    baskets_categories(),
-    billing_cycles(),
-    billing_triggers(),
+  TextEditingController searchbar = TextEditingController();
+
+  List<Widget> get _pages => [
+    advisor_types(searchQuery: searchbar.text),
+    basketstypes(searchQuery: searchbar.text),
+    basketcategories(searchQuery: searchbar.text),
+    billingcycles(searchQuery: searchbar.text),
+    basketstriggers(searchQuery: searchbar.text),
   ];
 
   final List<String> _tabs = [
@@ -29,6 +31,8 @@ class _masterdataState extends State<masterdata> {
     "Billing Cycles",
     "Billing Triggers",
   ];
+
+  // final List<String> _alldata = [];
 
   @override
   Widget build(BuildContext context) {
@@ -57,6 +61,10 @@ class _masterdataState extends State<masterdata> {
                       right: 16,
                     ),
                     child: TextField(
+                      controller: searchbar,
+                      onChanged: (value) {
+                        setState(() {});
+                      },
                       decoration: InputDecoration(
                         hintText: "Search...",
                         prefixIcon: const Icon(Icons.search),

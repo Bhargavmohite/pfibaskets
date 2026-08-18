@@ -53,7 +53,14 @@ class _homeState extends State<home> {
               child: Padding(
                 padding: const EdgeInsets.all(8.0),
                 child: ElevatedButton(
-                  onPressed: () => login(),
+                  onPressed: () {
+                    setState(() {
+                      Navigator.push(
+                        context,
+                        MaterialPageRoute(builder: (context) => login()),
+                      );
+                    });
+                  },
                   style: ElevatedButton.styleFrom(backgroundColor: Colors.red),
                   child: Text(
                     "Logout",
