@@ -18,7 +18,7 @@ class _homeState extends State<home> {
           "Profit From it Baskets...",
           style: TextStyle(color: const Color.fromARGB(255, 246, 247, 244)),
         ),
-        backgroundColor: const Color.fromARGB(255, 14, 73, 184),
+        backgroundColor: const Color.fromARGB(255, 17, 156, 236),
       ),
       drawer: Drawer(
         child: Column(
