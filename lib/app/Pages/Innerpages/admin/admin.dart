@@ -1,5 +1,6 @@
 import 'package:flutter/material.dart';
 import 'package:pfi_baskets/app/Pages/Innerpages/admin/pages/baskets.dart';
+import 'package:pfi_baskets/app/Pages/Innerpages/admin/pages/marketindices.dart';
 import 'package:pfi_baskets/app/Pages/Innerpages/admin/pages/masterdata.dart';
 import 'package:pfi_baskets/app/Pages/Innerpages/home.dart';
 
@@ -66,12 +67,30 @@ class _adminState extends State<admin> {
                     );
                   },
                 ),
+
+                ListTile(
+                  leading: Icon(Icons.auto_graph),
+                  title: Text("Market indices"),
+                  onTap: () {
+                    Navigator.push(
+                      context,
+                      MaterialPageRoute(builder: (context) => marketindices()),
+                    );
+                  },
+                ),
               ],
             ),
           ],
         ),
       ),
-      body: Center(child: Text("Welcome to admin Dashboard")),
+      body: Center(
+        child: Container(
+          child: Row(
+            mainAxisAlignment: MainAxisAlignment.center,
+            children: [Text("Card 1"), Text("Card 2")],
+          ),
+        ),
+      ),
     );
   }
 }
