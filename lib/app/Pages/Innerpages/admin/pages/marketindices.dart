@@ -1,4 +1,7 @@
+import 'dart:convert';
+
 import 'package:flutter/material.dart';
+import 'package:http/http.dart' as http;
 
 class marketindices extends StatefulWidget {
   const marketindices({super.key});
@@ -9,6 +12,25 @@ class marketindices extends StatefulWidget {
 
 class _marketindicesState extends State<marketindices> {
   final TextEditingController searchController = TextEditingController();
+
+  Future<void> fetchIndices() async {
+    try {
+      final response = await http.get(
+        Uri.parse('https://www.nseindia.com/api/allIndices'),
+      );
+
+      print('Status Code: ${response.statusCode}');
+      print('Response: ${response.body}');
+
+      if (response.statusCode == 200) {
+        final data = jsonDecode(response.body);
+
+        print('Data type: ${data.runtimeType}');
+      }
+    } catch (e) {
+      print('Error: $e');
+    }
+  }
 
   final List<Map<String, String>> data = const [
     {
