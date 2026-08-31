@@ -64,5 +64,4 @@ void handleClear(List<TextEditingController> controller) {
   for (final a in controller) {
     a.clear();
   }
-  ;
 }

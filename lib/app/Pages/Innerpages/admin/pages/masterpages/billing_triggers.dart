@@ -263,7 +263,7 @@ class _basketstriggersState extends State<basketstriggers> {
                     children: [
                       Switch(
                         value: isSwitched,
-                        activeColor: Colors.blue,
+                        activeThumbColor: Colors.blue,
                         onChanged: (value) {
                           setDialogState(() {
                             isSwitched = value;
@@ -453,7 +453,7 @@ class _basketstriggersState extends State<basketstriggers> {
                           children: [
                             Switch(
                               value: isSwitched,
-                              activeColor: Colors.blue,
+                              activeThumbColor: Colors.blue,
                               onChanged: (value) {
                                 setDialogState(() {
                                   isSwitched = value;

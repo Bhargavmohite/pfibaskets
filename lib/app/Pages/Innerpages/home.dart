@@ -45,7 +45,7 @@ class _homeState extends State<home> {
                 ),
               ),
             ),
-            Container(
+            SizedBox(
               width: 250,
               // decoration: BoxDecoration(
               //   border: Border.all(color: Colors.black),

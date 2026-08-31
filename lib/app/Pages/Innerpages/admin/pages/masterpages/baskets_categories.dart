@@ -257,7 +257,7 @@ class _basketcategoriesState extends State<basketcategories> {
                     children: [
                       Switch(
                         value: isSwitched,
-                        activeColor: Colors.blue,
+                        activeThumbColor: Colors.blue,
                         onChanged: (value) {
                           setDialogState(() {
                             isSwitched = value;
@@ -446,7 +446,7 @@ class _basketcategoriesState extends State<basketcategories> {
                           children: [
                             Switch(
                               value: isSwitched,
-                              activeColor: Colors.blue,
+                              activeThumbColor: Colors.blue,
                               onChanged: (value) {
                                 setDialogState(() {
                                   isSwitched = value;

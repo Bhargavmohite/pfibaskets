@@ -5,7 +5,6 @@ import 'package:pfi_baskets/app/Pages/Login/signup.dart';
 import 'package:pfi_baskets/app/config/common.dart';
 import 'package:pfi_baskets/app/database/database_helper.dart';
 import 'package:shared_preferences/shared_preferences.dart';
-import 'package:sqflite/sqlite_api.dart';
 
 class login extends StatefulWidget {
   const login({super.key});
@@ -77,7 +76,7 @@ class _loginState extends State<login> {
                             Row(
                               mainAxisAlignment: MainAxisAlignment.center,
                               children: [
-                                Container(
+                                SizedBox(
                                   width: 100,
                                   height: 100,
                                   child: Image.asset("assets/images/logo.png"),
@@ -142,7 +141,7 @@ class _loginState extends State<login> {
                                       ),
                                       child: Row(
                                         children: [
-                                          Container(
+                                          SizedBox(
                                             width: 30,
                                             height: 30,
                                             child: Image.asset(
@@ -175,7 +174,7 @@ class _loginState extends State<login> {
                                         mainAxisAlignment:
                                             MainAxisAlignment.center,
                                         children: [
-                                          Container(
+                                          SizedBox(
                                             width: 20,
                                             height: 20,
                                             child: Image.asset(
@@ -312,7 +311,7 @@ class _loginState extends State<login> {
                             Row(
                               mainAxisAlignment: MainAxisAlignment.center,
                               children: [
-                                Container(
+                                SizedBox(
                                   width: 260,
                                   child: ElevatedButton(
                                     onPressed: () {

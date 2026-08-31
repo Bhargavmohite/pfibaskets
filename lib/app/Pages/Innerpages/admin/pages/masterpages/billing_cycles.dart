@@ -262,7 +262,7 @@ class _billingcyclesState extends State<billingcycles> {
                     children: [
                       Switch(
                         value: isSwitched,
-                        activeColor: Colors.blue,
+                        activeThumbColor: Colors.blue,
                         onChanged: (value) {
                           setDialogState(() {
                             isSwitched = value;
@@ -461,7 +461,7 @@ class _billingcyclesState extends State<billingcycles> {
                           children: [
                             Switch(
                               value: isSwitched,
-                              activeColor: Colors.blue,
+                              activeThumbColor: Colors.blue,
 
                               onChanged: (value) {
                                 setDialogState(() {

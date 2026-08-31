@@ -16,7 +16,7 @@ class _signupState extends State<signup> {
   final TextEditingController password = TextEditingController();
   final TextEditingController mobilenumber = TextEditingController();
 
-  handleclear() {
+  void handleclear() {
     name.clear();
     email.clear();
     password.clear();
@@ -37,7 +37,7 @@ class _signupState extends State<signup> {
       
       Navigator.pop(context);
 
-      await handleclear();
+       handleclear();
     } catch (e) {
       print("Error is created while Insert in data : ${e.toString()}");
     }
@@ -67,7 +67,7 @@ class _signupState extends State<signup> {
                             Row(
                               mainAxisAlignment: MainAxisAlignment.center,
                               children: [
-                                Container(
+                                SizedBox(
                                   width: 100,
                                   height: 100,
                                   child: Image.asset("assets/images/logo.png"),
@@ -126,7 +126,7 @@ class _signupState extends State<signup> {
                                       ),
                                       child: Row(
                                         children: [
-                                          Container(
+                                          SizedBox(
                                             width: 30,
                                             height: 30,
                                             child: Image.asset(
@@ -157,7 +157,7 @@ class _signupState extends State<signup> {
                                         mainAxisAlignment:
                                             MainAxisAlignment.center,
                                         children: [
-                                          Container(
+                                          SizedBox(
                                             width: 20,
                                             height: 20,
                                             child: Image.asset(
@@ -312,7 +312,7 @@ class _signupState extends State<signup> {
                             Row(
                               mainAxisAlignment: MainAxisAlignment.center,
                               children: [
-                                Container(
+                                SizedBox(
                                   width: 260,
                                   child: ElevatedButton(
                                     onPressed: () {

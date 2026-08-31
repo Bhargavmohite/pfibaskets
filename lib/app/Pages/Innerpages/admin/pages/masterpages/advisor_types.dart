@@ -265,7 +265,7 @@ class _advisor_typesState extends State<advisor_types> {
                     children: [
                       Switch(
                         value: isSwitched,
-                        activeColor: Colors.blue,
+                        activeThumbColor: Colors.blue,
                         onChanged: (value) {
                           setDialogState(() {
                             isSwitched = value;
@@ -455,7 +455,7 @@ class _advisor_typesState extends State<advisor_types> {
                           children: [
                             Switch(
                               value: isSwitched,
-                              activeColor: Colors.blue,
+                              activeThumbColor: Colors.blue,
                               onChanged: (value) {
                                 setDialogState(() {
                                   isSwitched = value;

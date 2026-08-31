@@ -42,7 +42,7 @@ class _forgot_passwordState extends State<forgot_password> {
         handleClear([email, newpass]);
       }
     } catch (e) {
-      handlealert(context, "Alert", "Error While Updating the Data : ${e}");
+      handlealert(context, "Alert", "Error While Updating the Data : $e");
     }
   }
 
@@ -70,7 +70,7 @@ class _forgot_passwordState extends State<forgot_password> {
                             Row(
                               mainAxisAlignment: MainAxisAlignment.center,
                               children: [
-                                Container(
+                                SizedBox(
                                   width: 100,
                                   height: 100,
                                   child: Image.asset("assets/images/logo.png"),
@@ -220,7 +220,7 @@ class _forgot_passwordState extends State<forgot_password> {
                             Row(
                               mainAxisAlignment: MainAxisAlignment.center,
                               children: [
-                                Container(
+                                SizedBox(
                                   width: 260,
                                   child: ElevatedButton(
                                     onPressed: () {
